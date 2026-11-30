@@ -1,11 +1,12 @@
 name: Build GRDH
 
 on:
-  workflow_dispatch:
+  workflow_dispatch:      # запуск вручную кнопкой Run workflow
   push:
-    tags: ['v*']
+    tags: ['v*']          # и автоматически при теге вида v1.3.0
 
 jobs:
+  # ---------- Linux: сборка в контейнере Arch ----------
   build-linux:
     runs-on: ubuntu-latest
     container:
@@ -21,11 +22,12 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt nuitka
+        run: python -m pip install -r requirements.txt nuitka
 
       - name: Build
         run: >
-          python -m nuitka --onefile --enable-plugin=pyside6
+          python -m nuitka --onefile --assume-yes-for-downloads
+          --enable-plugin=pyside6
           --include-data-dir=assets=assets
           --nofollow-import-to=PySide6.QtWebEngineCore
           --nofollow-import-to=PySide6.QtWebEngineWidgets
@@ -41,6 +43,7 @@ jobs:
           name: GRDH-Linux
           path: build/main.bin
 
+  # ---------- Windows ----------
   build-windows:
     runs-on: windows-latest
     steps:
@@ -51,11 +54,12 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt nuitka
+        run: python -m pip install -r requirements.txt nuitka
 
       - name: Build
         run: >
-          python -m nuitka --onefile --enable-plugin=pyside6
+          python -m nuitka --onefile --assume-yes-for-downloads
+          --enable-plugin=pyside6
           --include-data-dir=assets=assets
           --windows-icon-from-ico=assets/Icon.ico
           --windows-console-mode=disable
@@ -72,3 +76,70 @@ jobs:
         with:
           name: GRDH-Windows
           path: build/main.exe
+
+  # ---------- macOS: Apple Silicon + Intel ----------
+  build-macos:
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest   # Apple Silicon (M1/M2/M3)
+          - os: macos-13       # Intel
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt nuitka
+
+      - name: Build
+        run: >
+          python -m nuitka --onefile --assume-yes-for-downloads
+          --enable-plugin=pyside6
+          --macos-create-app-bundle
+          --macos-app-name=GRDH
+          --macos-app-icon=assets/Icon.ico
+          --include-data-dir=assets=assets
+          --nofollow-import-to=PySide6.QtWebEngineCore
+          --nofollow-import-to=PySide6.QtWebEngineWidgets
+          --nofollow-import-to=PySide6.QtQuick
+          --nofollow-import-to=PySide6.QtQml
+          --nofollow-import-to=PySide6.QtPdf
+          --nofollow-import-to=PySide6.QtCharts
+          --output-dir=build main.py
+
+      - name: Zip app bundle
+        run: cd build && zip -r -y GRDH-macOS.zip main.app
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GRDH-macOS-${{ matrix.os }}
+          path: build/GRDH-macOS.zip
+
+  # ---------- Прикрепление бинарников к релизу (только при теге v*) ----------
+  release:
+    needs: [build-linux, build-windows, build-macos]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: dist
+
+      - name: Rename files for release
+        run: |
+          cd dist
+          mv main.bin GRDH-linux.bin
+          mv main.exe GRDH-windows.exe
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
