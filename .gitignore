@@ -5,6 +5,7 @@ __pycache__/
 *.venv
 test.py
 compare_doench.py
+configs.json
 
 # Автогенерированные файлы программы, файлы для анализа
 output/

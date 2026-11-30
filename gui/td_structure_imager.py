@@ -33,11 +33,7 @@ from ViennaRNA import RNA
 
 from core.RNA_structure_plot import plot_rna
 
-OUTPUT_FOLDER = (
-    Path(__file__).resolve().parent.parent
-    / "output"
-    / "single_RNA_structure"
-)
+OUTPUT_FOLDER = Path.home() / "output" / "single_RNA_structure"
 
 class TDStructureImager (QWidget):
 
@@ -232,7 +228,8 @@ class TDStructureImager (QWidget):
         plot_rna(
             sequence=rna_sequence, 
             structure= dot_bracket_structure,
-            output_path=output_dir
+            output_path=output_dir,
+            show_indices=True
         )
 
         self._display_structure_image(str(output_dir)+'.png')

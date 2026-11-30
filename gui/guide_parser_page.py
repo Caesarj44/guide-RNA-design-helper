@@ -336,7 +336,7 @@ class GuideParserPage(QWidget):
 
         else:
             for i in range(100):
-                candidate = Path(__file__).parent.parent / f'output/gRNA result {i+1}'
+                candidate = Path.home() / f"output/gRNA result {i+1}" 
                 if not candidate.exists():
                     self.session_name = f'gRNA result {i+1}'
                     break
@@ -346,7 +346,7 @@ class GuideParserPage(QWidget):
         print(f'test{self.session_name}test')
         print(f'session name {self.session_name}')
 
-        self.output_dir = Path(__file__).parent.parent / f'output/{self.session_name}'
+        self.output_dir = Path.home() / f"output/{self.session_name}"
         print(f'output dir {self.output_dir}')
 
         selected_name = load_configs('main_configs', 'selected_tail')
