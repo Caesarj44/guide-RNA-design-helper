@@ -1,0 +1,74 @@
+name: Build GRDH
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+    steps:
+      - name: Install system tools (pacman)
+        run: pacman -Syu --noconfirm git patchelf ccache
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt nuitka
+
+      - name: Build
+        run: >
+          python -m nuitka --onefile --enable-plugin=pyside6
+          --include-data-dir=assets=assets
+          --nofollow-import-to=PySide6.QtWebEngineCore
+          --nofollow-import-to=PySide6.QtWebEngineWidgets
+          --nofollow-import-to=PySide6.QtQuick
+          --nofollow-import-to=PySide6.QtQml
+          --nofollow-import-to=PySide6.QtPdf
+          --nofollow-import-to=PySide6.QtCharts
+          --output-dir=build main.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GRDH-Linux
+          path: build/main.bin
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt nuitka
+
+      - name: Build
+        run: >
+          python -m nuitka --onefile --enable-plugin=pyside6
+          --include-data-dir=assets=assets
+          --windows-icon-from-ico=assets/Icon.ico
+          --windows-console-mode=disable
+          --nofollow-import-to=PySide6.QtWebEngineCore
+          --nofollow-import-to=PySide6.QtWebEngineWidgets
+          --nofollow-import-to=PySide6.QtQuick
+          --nofollow-import-to=PySide6.QtQml
+          --nofollow-import-to=PySide6.QtPdf
+          --nofollow-import-to=PySide6.QtCharts
+          --output-dir=build main.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GRDH-Windows
+          path: build/main.exe
