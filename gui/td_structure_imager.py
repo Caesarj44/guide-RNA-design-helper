@@ -1,5 +1,5 @@
 from pathlib import Path
-import os
+import os, sys
 from datetime import datetime
 
 from PySide6.QtWidgets import (
@@ -33,7 +33,7 @@ from ViennaRNA import RNA
 
 from core.RNA_structure_plot import plot_rna
 
-OUTPUT_FOLDER = Path.home() / "output" / "single_RNA_structure"
+OUTPUT_FOLDER = Path(os.path.abspath(os.path.dirname(sys.argv[0]))) / "output" / "single_RNA_structure"
 
 class TDStructureImager (QWidget):
 

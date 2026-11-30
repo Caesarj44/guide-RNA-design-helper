@@ -1,9 +1,9 @@
 
 
-import json
+import json, os, sys
 from pathlib import Path
 
-CONFIGS_FILE = Path(__file__).parent.parent / 'configs.json'
+CONFIGS_FILE = Path(os.path.abspath(os.path.dirname(sys.argv[0]))) / 'configs.json'
 
 DEFAULT_CONFIGS = {
     'main_configs': {
