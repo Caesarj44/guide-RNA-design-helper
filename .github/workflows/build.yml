@@ -71,6 +71,20 @@ jobs:
           --nofollow-import-to=PySide6.QtCharts
           --output-dir=build main.py
 
+      - name: Build (debug, console visible)
+        run: >
+          python -m nuitka --onefile --assume-yes-for-downloads
+          --enable-plugin=pyside6
+          --include-data-dir=assets=assets
+          --windows-icon-from-ico=assets/Icon.ico
+          --output-dir=build-debug main.py
+
+      - name: Upload debug artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GRDH-Windows-debug
+          path: build-debug/main.exe
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
