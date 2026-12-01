@@ -37,11 +37,14 @@ jobs:
           --nofollow-import-to=PySide6.QtCharts
           --output-dir=build main.py
 
+      - name: Zip binary
+        run: cd build && zip -9 GRDH-linux.zip main.bin
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: GRDH-Linux
-          path: build/main.bin
+          path: build/GRDH-linux.zip
 
   # ---------- Windows ----------
   build-windows:
@@ -71,6 +74,16 @@ jobs:
           --nofollow-import-to=PySide6.QtCharts
           --output-dir=build main.py
 
+      - name: Zip exe
+        shell: pwsh
+        run: Compress-Archive -Path build\main.exe -DestinationPath build\GRDH-windows.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GRDH-Windows
+          path: build/GRDH-windows.zip
+
       - name: Build (debug, console visible)
         run: >
           python -m nuitka --onefile --assume-yes-for-downloads
@@ -84,12 +97,6 @@ jobs:
         with:
           name: GRDH-Windows-debug
           path: build-debug/main.exe
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: GRDH-Windows
-          path: build/main.exe
 
   # ---------- macOS: Apple Silicon ----------
   build-macos:
@@ -129,7 +136,7 @@ jobs:
           name: GRDH-macOS
           path: build/GRDH-macOS.zip
 
-  # ---------- Прикрепление бинарников к релизу (только при теге v*) ----------
+  # ---------- Прикрепление архивов к релизу (только при теге v*) ----------
   release:
     needs: [build-linux, build-windows, build-macos]
     if: startsWith(github.ref, 'refs/tags/')
@@ -142,12 +149,12 @@ jobs:
           merge-multiple: true
           path: dist
 
-      - name: Rename files for release
-        run: |
-          cd dist
-          mv main.bin GRDH-linux.bin
-          mv main.exe GRDH-windows.exe
+      - name: Drop debug artifact if present
+        run: rm -f dist/GRDH-windows.zip.bal || true
 
       - uses: softprops/action-gh-release@v2
         with:
-          files: dist/*
+          files: |
+            dist/GRDH-linux.zip
+            dist/GRDH-windows.zip
+            dist/GRDH-macOS.zip
