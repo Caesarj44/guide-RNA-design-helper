@@ -91,15 +91,9 @@ jobs:
           name: GRDH-Windows
           path: build/main.exe
 
-  # ---------- macOS: Apple Silicon + Intel ----------
+  # ---------- macOS: Apple Silicon ----------
   build-macos:
-    strategy:
-      matrix:
-        include:
-          - os: macos-latest   # Apple Silicon (M1/M2/M3)
-          - os: macos-13       # Intel
-    runs-on: ${{ matrix.os }}
-
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -132,7 +126,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GRDH-macOS-${{ matrix.os }}
+          name: GRDH-macOS
           path: build/GRDH-macOS.zip
 
   # ---------- Прикрепление бинарников к релизу (только при теге v*) ----------
