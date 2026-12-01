@@ -25,8 +25,8 @@ def main():
     )
 
     app = QApplication(sys.argv)
-    app.setApplicationName('guide RNA design helper v1.3.0')
-    app.setApplicationVersion('1.3.0')
+    app.setApplicationName('guide RNA design helper v1.3.2')
+    app.setApplicationVersion('1.3.2')
     app.setOrganizationName('Nerv')
 
     cfg = load_configs()

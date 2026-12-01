@@ -31,7 +31,7 @@ class HomePage(QWidget):
         self.program_name_and_version = QLabel()
         self.program_name_and_version.setWordWrap(True)
         self.program_name_and_version.setText(
-            'GRDH v1.2.0 - guide RNA design helper\n\n' \
+            'GRDH v1.3.2 - guide RNA design helper\n\n' \
             'Программа для поиска, подбора и анализа направляющих РНК (нРНК) для системы CRISPR/Cas9. Работает локально, без подключения к серверам и без очередей на выполнение.'
         )
         form_main_info.addRow(self.program_name_and_version)

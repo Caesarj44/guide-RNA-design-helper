@@ -12,6 +12,7 @@ output/
 *.xlsx
 *.xls
 *.fasta
+*.fa
 configs.json
 
 # IDE

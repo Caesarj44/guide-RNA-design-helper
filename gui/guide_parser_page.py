@@ -1,5 +1,5 @@
 from pathlib import Path
-import os, sys
+import os, sys, re
 
 from PySide6.QtWidgets import (
     QWidget,
@@ -334,6 +334,9 @@ class GuideParserPage(QWidget):
         elif self.what_is_chosen == 'NCBI':
             self.session_name = str(self.ncbi_locus_id_input.text()) + '_guides'
 
+        if self.session_name:
+            self.session_name = re.sub(r'[<>:"/\\|?*]', '_', self.session_name)
+
         else:
             for i in range(100):
                 candidate = Path(os.path.abspath(os.path.dirname(sys.argv[0]))) / f'output/gRNA result {i+1}'
@@ -536,7 +539,7 @@ class GuideParserPage(QWidget):
                 if line.startswith('>'):
                     header = line[1:] 
                 elif not line.startswith('>'):
-                    sequence = line
+                    sequence += line
                             
         return sequence, header
     
