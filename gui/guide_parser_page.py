@@ -258,7 +258,7 @@ class GuideParserPage(QWidget):
 
 
         if self.what_is_chosen == 'custom_string':
-            self.target_seq = self.custom_sequence_input.text()
+            self.target_seq = self.custom_sequence_input.text().upper()
 
 
         elif self.what_is_chosen == 'fasta_file':
