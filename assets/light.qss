@@ -209,8 +209,8 @@ QLineEdit, QComboBox, QTextEdit {
     border-radius: 6px;
     padding: 6px 10px;
     color: #4c4f69;
-    selection-background-color: #1e66f5;   /* blue */
-    selection-color: #ffffff;
+    selection-background-color: #a8c7fa;   /* soft blue */
+    selection-color: #0b3a75;
 }
 
 QLineEdit:focus, QComboBox:focus, QTextEdit:focus {
@@ -227,8 +227,8 @@ QComboBox QAbstractItemView {
     background-color: #ffffff;
     color: #4c4f69;
     border: 1px solid #bcc0cc;
-    selection-background-color: #1e66f5;
-    selection-color: #ffffff;
+    selection-background-color: #a8c7fa;
+    selection-color: #0b3a75;
 }
 
 /* ---------- tables ---------- */
@@ -239,8 +239,8 @@ QTableView {
     gridline-color: #bcc0cc;   /* surface1 */
     border: 1px solid #bcc0cc;
     border-radius: 6px;
-    selection-background-color: #1e66f5;
-    selection-color: #ffffff;
+    selection-background-color: #a8c7fa;
+    selection-color: #0b3a75;
 }
 
 QHeaderView::section {
