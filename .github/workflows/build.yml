@@ -149,9 +149,6 @@ jobs:
           merge-multiple: true
           path: dist
 
-      - name: Drop debug artifact if present
-        run: rm -f dist/GRDH-windows.zip.bal || true
-
       - uses: softprops/action-gh-release@v2
         with:
           files: |
