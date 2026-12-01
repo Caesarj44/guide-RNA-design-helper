@@ -129,6 +129,24 @@ class HomePage(QWidget):
         )
         form_manual.addRow(self.manual_text)
 
+        group_folding = QGroupBox('Фолдинг РНК')
+        form_folding = QFormLayout(group_folding)
+        self.folding_text = QLabel()
+        self.folding_text.setWordWrap(True)
+        self.folding_text.setText(
+            'Функционал:\n' \
+            '• Строит вторичную структуру отдельной молекулы РНК библиотекой ViennaRNA\n' \
+            '• Показывает энергетические характеристики структуры и рисует 2D-схему собственным визуализатором проекта\n\n' \
+            'Элементы интерфейса:\n' \
+            '• Тип модели построения: Centroid, MFE или MEA\n' \
+            '• Набор параметров: Turner1999, Turner2004, Andronescu2007, Langdon2018, Mathews1999, Mathews2004\n'
+            'Результаты:\n' \
+            '• Вторичная структура - 2D-изображение структуры: линия остова, дуги комплементарных пар, нуклеотиды кружками, водородные связи пунктиром; отрисовка собственная, не штатный визуализатор ViennaRNA\n' \
+            '• Характеристика - GC-состав, модель, MFE, точечно-скобочная структура, энергия предсказанной структуры, свободная энергия ансамбля, частота MFE в ансамбле, ensemble defect; для Centroid - среднее расстояние до ансамбля, для MEA - MEA score\n' \
+            '• Изображение сохраняется в PNG в папке output/single_RNA_structure рядом с приложением\n\n' \
+        )
+        form_folding.addRow(self.folding_text)
+
         group_plans = QGroupBox('Планы')
         form_plans = QFormLayout(group_plans)
         self.future_plans = QLabel()
@@ -160,6 +178,7 @@ class HomePage(QWidget):
         root_layout.addWidget(group_features)
         root_layout.addWidget(group_advantages)
         root_layout.addWidget(group_manual)
+        root_layout.addWidget(group_folding)
         root_layout.addWidget(group_plans)
         root_layout.addWidget(group_authors)
         root_layout.addStretch()
