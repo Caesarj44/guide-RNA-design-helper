@@ -4,8 +4,9 @@ import math
 from dataclasses import dataclass, field
 
 import matplotlib
+from matplotlib.figure import Figure
+from matplotlib.axes import Axes
 matplotlib.rcParams['font.family'] = ['DejaVu Sans']
-import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
 
@@ -255,7 +256,7 @@ def compute_layout(structure: str) -> Layout:
 def plot_rna_structure(
     sequence: str,
     structure: str,
-    ax: plt.Axes | None = None,
+    ax: Axes | None = None,
     *,
     node_radius: float = 0.5,
     font_size: int = 8,
@@ -271,7 +272,8 @@ def plot_rna_structure(
 
     created_fig = False
     if ax is None:
-        fig, ax = plt.subplots(figsize=figsize, facecolor='none')
+        fig = Figure(figsize=figsize, facecolor='none')
+        ax = fig.subplots()
         created_fig = True
     else:
         fig = ax.figure
@@ -382,5 +384,4 @@ def plot_rna(
     )
     fig.savefig(output_path, dpi=dpi, bbox_inches='tight',
                 facecolor='none', transparent=True)
-    plt.close(fig)
     return output_path

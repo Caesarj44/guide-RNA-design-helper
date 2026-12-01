@@ -221,7 +221,7 @@ class TDStructureImager (QWidget):
 
 
         
-        time_now = datetime.now().strftime("%H:%M:%S %d,%m,%y")
+        time_now = datetime.now().strftime("%H-%M-%S %d,%m,%y")
 
         OUTPUT_FOLDER.mkdir(parents=True,exist_ok=True)
         output_dir = OUTPUT_FOLDER / f'{time_now}'
