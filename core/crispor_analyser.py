@@ -264,36 +264,29 @@ def grna_analyzer(
 
 def found_near_spacer_end_sequence(spacer, target_seq):
     pair = {
-        'A' : 'T',
-        'T' : 'A',
-        'U' : 'A',
-        'G' : 'C',
-        'C' : 'G'
+        'A': 'T', 'T': 'A', 'U': 'A', 'G': 'C', 'C': 'G'
     }
-    spacer_rev = ''
+    spacer = spacer.upper()
+    target_seq = target_seq.upper()
+    spacer_rev = ''.join(pair.get(c, 'N') for c in reversed(spacer))
+
     target_seq_len = len(target_seq)
     spacer_len = len(spacer)
+    coords = None
 
-    for i in range(spacer_len ):
-        spacer_rev += pair[spacer[-i-1]]
+    for shift in range(0, target_seq_len - spacer_len + 1):
+        window = target_seq[shift:shift + spacer_len]
+        if spacer == window or spacer_rev == window:
+            coords = (shift, shift + spacer_len)
+            break
 
-    is_found = False
-    while not is_found:
-        counter = 0
-        for shift in range(0,target_seq_len - (spacer_len + 1),1):
-            current_shift = target_seq[shift:shift+spacer_len]
-            if spacer == current_shift:
-                print('___FOUND___')
-                is_found = True
-                coords = (shift,shift+spacer_len)
-            elif spacer_rev == current_shift:
-                print('REV___FOUND___REV')
-                is_found = True
-                coords = (shift,shift+spacer_len)
-            counter +=1
-    near_spacer_end = target_seq[coords[1]-11:coords[1]+5]
+    if coords is None:
+        print('spacer not found in target_seq:', spacer)
+        return ''
+
+    near_spacer_end = target_seq[max(0, coords[1] - 11):coords[1] + 5]
     print('Поиск сайтов рестрикции в:', near_spacer_end)
-    print('Спейсер ',spacer)
+    print('Спейсер ', spacer)
     return near_spacer_end
 
 def _gc_structure(sequence):
