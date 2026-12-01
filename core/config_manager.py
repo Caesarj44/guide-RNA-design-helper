@@ -55,8 +55,11 @@ def load_configs(section: str | None = None, key : str | None = None):
     return data.get(section, {}).get(key)
 
 def save_configs(data: dict):
-    with open(CONFIGS_FILE, 'w', encoding='utf-8') as f:
-        json.dump(data,f,indent=2, ensure_ascii=False)
+    try:
+        with open(CONFIGS_FILE, 'w', encoding='utf-8') as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+    except OSError:
+        pass
 
 
 def update_config (section: str, key: str, value: str):
