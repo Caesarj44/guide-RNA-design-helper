@@ -84,6 +84,7 @@ def check_restriction_sites(
         radius = [100,250,500]
         ) -> list[str]:
     sequence_upper = sequence.upper()
+    target_seq = target_seq.upper()
     found = []
     print('тут ищутся сайты рестрикции',sequence_upper)
     for enzyme in enzymes:
